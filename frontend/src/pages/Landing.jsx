@@ -742,24 +742,6 @@ const Landing = () => {
           <canvas ref={canvasRef} className="w-full h-full block" />
         </div>
 
-        {/* Small Technical Top Banner */}
-        <div className={`relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 px-3 py-1.5 sm:py-1 ${isDark ? 'bg-[#101319] border-[#232734]' : 'bg-[#ebe5d8] border-[#d8d0bf] shadow-sm'} border mb-6 text-[10px] sm:text-[11px] font-mono max-w-full text-center`}>
-          <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 bg-[#00f5c4] anim-pulse-dot"></span>
-            <span className="text-slate-400">AI CLOUD IDE:</span>
-            <span className="text-[#00f5c4] font-semibold">ACTIVE</span>
-          </div>
-          <span className="text-slate-600 hidden xs:inline">|</span>
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">LATENCY:</span>
-            <span className={isDark ? 'text-slate-300 font-semibold' : 'text-[#201d1a] font-semibold'}>{telemetry.heroLatency}</span>
-          </div>
-          <span className="text-slate-600 hidden xs:inline">|</span>
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">BOOT TIME:</span>
-            <span className={isDark ? 'text-slate-300' : 'text-[#201d1a]'}>&lt; 2s INSTANT</span>
-          </div>
-        </div>
 
         {/* Centerpiece: Precision Engineered BHASHA Brand Geometry Frame */}
         <div className="relative z-10 w-full max-w-3xl mb-8">
