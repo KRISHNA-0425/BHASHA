@@ -7,6 +7,7 @@ import proxy from 'express-http-proxy'
 import { isAuth } from './middleware/isAuth.js'
 import { currentUser } from './controllers/user.controller.js'
 import { proxyReqOptDecorator } from './utils/proxyHeader.js'
+import { apiLimiter, loginLimiter } from './middleware/rateLimiter.js'
 dotenv.config();
 
 
@@ -21,7 +22,10 @@ const terminalService = process.env.TERMINAL_SERVICE || 'http://localhost:8005';
 const paymentService = process.env.PAYMENT_SERVICE || 'http://localhost:8006';
 const app = express();
 
-// middlewares
+// Trust reverse proxy for client IP detection
+app.set('trust proxy', 1);
+
+// 1. CORS MUST execute first so all responses (including 429 rate limit responses & preflights) have CORS headers
 app.use(cors({
     origin: frontendURL,
     credentials: true,
@@ -30,7 +34,11 @@ app.use(cors({
 app.use(cookieParser());
 app.use(morgan('dev')); // creates logs of the requests
 
-// Services
+// 2. Global Rate Limiting across API routes
+app.use('/api', apiLimiter);
+
+// 3. Specific strict rate limiter for login: at max 3 tries per 15 minutes
+app.use('/api/auth/login', loginLimiter);
 
 // Proxy auth requests with preserved path
 app.use('/api/auth', proxy(authService, {
