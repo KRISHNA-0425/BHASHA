@@ -1,0 +1,27 @@
+{
+  "name": "bhasha-backend",
+  "version": "1.0.0",
+  "description": "Root package configuration and shared dependencies for BHASHA backend microservices",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gateway": "npm --prefix gateway start",
+    "gateway:dev": "npm --prefix gateway run dev",
+    "auth": "npm --prefix services/auth start",
+    "auth:dev": "npm --prefix services/auth run dev",
+    "project": "npm --prefix services/project start",
+    "project:dev": "npm --prefix services/project run dev",
+    "management": "npm --prefix services/management start",
+    "management:dev": "npm --prefix services/management run dev",
+    "ai": "npm --prefix services/AI start",
+    "ai:dev": "npm --prefix services/AI run dev",
+    "terminal": "npm --prefix services/terminal start",
+    "terminal:dev": "npm --prefix services/terminal run dev",
+    "payment": "npm --prefix services/payment start",
+    "payment:dev": "npm --prefix services/payment run dev"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "ioredis": "^6.1.0"
+  }
+}
