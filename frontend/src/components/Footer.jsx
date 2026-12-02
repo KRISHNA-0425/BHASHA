@@ -194,7 +194,7 @@ const Footer = ({ theme = 'dark' }) => {
                     isDark ? 'hover:text-white' : 'hover:text-slate-900'
                   }`}
                 >
-                  Razorpay PCI Settlement
+                  PCI-DSS Secure Billing
                 </Link>
               </li>
               <li>
