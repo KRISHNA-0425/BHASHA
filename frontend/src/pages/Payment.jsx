@@ -90,7 +90,7 @@ const Payment = () => {
       // 1. Dynamically load official Razorpay script
       const scriptReady = await loadRazorpayScript()
       if (!scriptReady) {
-        toast.error('Unable to load Razorpay SDK. Please check your network connection.')
+        toast.error('Unable to load payment checkout. Please check your network connection.')
         return
       }
 
@@ -168,7 +168,7 @@ const Payment = () => {
 
       const scriptReady = await loadRazorpayScript()
       if (!scriptReady) {
-        toast.error('Unable to load Razorpay SDK. Please check your network connection.')
+        toast.error('Unable to load payment checkout. Please check your network connection.')
         return
       }
 
@@ -241,11 +241,11 @@ const Payment = () => {
     },
     {
       q: 'What payment methods does BHASHA support?',
-      a: 'We support all major payment methods via Razorpay: UPI (Google Pay, PhonePe, Paytm, BHIM), Credit and Debit Cards (Visa, MasterCard, RuPay, Maestro), NetBanking from 50+ banks, and leading digital wallets.'
+      a: 'We support all major payment methods: UPI (Google Pay, PhonePe, Paytm, BHIM), Credit and Debit Cards (Visa, MasterCard, RuPay, Maestro), NetBanking from 50+ banks, and leading digital wallets.'
     },
     {
       q: 'What are AI Tokens and do they expire?',
-      a: 'AI Tokens power the autonomous LangGraph pair programmer during code generation, tool calls, and refactoring. The AI Boost 100K token pack (₹99) carries zero expiration date—tokens remain in your balance until used, even across different billing cycles.'
+      a: 'AI Tokens power the autonomous AI pair programmer during code generation, tool calls, and refactoring. The AI Boost 100K token pack (₹99) carries zero expiration date—tokens remain in your balance until used, even across different billing cycles.'
     },
     {
       q: 'What happens to my code and projects if my plan expires?',
@@ -253,7 +253,7 @@ const Payment = () => {
     },
     {
       q: 'Is my payment secure?',
-      a: 'Yes. All payments are processed through Razorpay using industry-standard 256-bit SSL encryption and PCI-DSS Level 1 compliance. We never store or process your card or banking credentials on our servers.'
+      a: 'Yes. All payments are processed through our certified payment gateway using industry-standard 256-bit SSL encryption and PCI-DSS Level 1 compliance. We never store or process your card or banking credentials on our servers.'
     }
   ]
 
@@ -434,7 +434,7 @@ const Payment = () => {
                   <ul className={`space-y-2.5 text-xs sm:text-[13px] ${isDark ? 'text-neutral-300' : 'text-slate-700'}`}>
                     <li className="flex items-start gap-2.5">
                       <FiCheck className={`text-sm mt-0.5 shrink-0 ${isDark ? 'text-neutral-400' : 'text-slate-400'}`} />
-                      <span>Monaco editor with multi-language syntax</span>
+                      <span>Cloud code editor with multi-language syntax</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <FiCheck className={`text-sm mt-0.5 shrink-0 ${isDark ? 'text-neutral-400' : 'text-slate-400'}`} />
@@ -532,7 +532,7 @@ const Payment = () => {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <FiCheck className="text-emerald-500 text-sm mt-0.5 shrink-0" />
-                      <span>Autonomous LangGraph AI pair programmer</span>
+                      <span>Autonomous AI pair programmer</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <FiCheck className="text-emerald-500 text-sm mt-0.5 shrink-0" />
@@ -544,7 +544,7 @@ const Payment = () => {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <FiCheck className="text-emerald-500 text-sm mt-0.5 shrink-0" />
-                      <span>Dual-engine live code & React preview</span>
+                      <span>Dual-engine live application preview</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <FiCheck className="text-emerald-500 text-sm mt-0.5 shrink-0" />
@@ -575,7 +575,7 @@ const Payment = () => {
                     <span className={`w-3.5 h-3.5 border-2 rounded-full animate-spin ${
                       isDark ? 'border-black/30 border-t-black' : 'border-white/30 border-t-white'
                     }`} />
-                    <span>Connecting to Razorpay...</span>
+                    <span>Connecting to Checkout...</span>
                   </span>
                 ) : isPro ? (
                   'Current Active Plan'
@@ -682,7 +682,7 @@ const Payment = () => {
                   </span>
                 </div>
                 <p className={`text-xs mt-1 max-w-xl leading-relaxed ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
-                  Need extra fuel for the autonomous LangGraph pair programmer? Top up 100,000 tokens instantly for multi-file scaffolding and complex logic. Tokens stay in your account forever until consumed.
+                  Need extra fuel for the autonomous AI pair programmer? Top up 100,000 tokens instantly for multi-file scaffolding and complex logic. Tokens stay in your account forever until consumed.
                 </p>
               </div>
             </div>
@@ -718,7 +718,7 @@ const Payment = () => {
                 <FiShield className="text-base" />
               </div>
               <div>
-                <p className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>Razorpay Secure</p>
+                <p className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>Encrypted Checkout</p>
                 <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>256-bit encrypted checkout</p>
               </div>
             </div>
