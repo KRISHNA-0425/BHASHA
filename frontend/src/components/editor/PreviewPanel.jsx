@@ -109,7 +109,7 @@ const PreviewPanel = ({
 
   const runtimeLabel =
     projectInfo.kind === 'react-vite'
-      ? 'React + Vite'
+      ? 'Web App Bundle'
       : projectInfo.kind === 'html-js'
       ? 'HTML / CSS / JS'
       : null
@@ -228,7 +228,7 @@ const PreviewPanel = ({
               Can&apos;t preview this project
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Built-in live preview supports <span className="text-slate-300">React + Vite</span> and <span className="text-slate-300">HTML + CSS + JS</span> web applications.
+              Built-in live preview supports <span className="text-slate-300">Modern Web Apps</span> and <span className="text-slate-300">HTML + CSS + JS</span> applications.
             </p>
           </div>
         )}
