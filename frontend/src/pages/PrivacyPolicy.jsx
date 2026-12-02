@@ -47,7 +47,7 @@ const PrivacyPolicy = () => {
         'Account Data: When you register or log in, we collect your name, email address, and authentication credentials through encrypted protocols (including OAuth providers like Google or GitHub).',
         'Workspace & Project Data: To enable cloud editing, we persist your project file trees, document contents, and project settings in encrypted databases.',
         'Terminal & Execution Metrics: We record active socket session IDs and error logs strictly for container maintenance, crash debugging, and rate-limiting enforcement.',
-        'Payment Information: All financial transactions are handled directly by Razorpay, a certified PCI-DSS Level 1 compliant payment processor. We store order IDs, payment IDs, and subscription validity periods, but NEVER store raw credit card numbers or CVVs on our servers.'
+        'Payment Information: All financial transactions are handled directly by a certified PCI-DSS Level 1 compliant payment processor. We store order IDs, payment IDs, and subscription validity periods, but NEVER store raw credit card numbers or CVVs on our servers.'
       ]
     },
     {
@@ -66,10 +66,10 @@ const PrivacyPolicy = () => {
       title: '5. Third-Party Sub-processors',
       icon: FiServer,
       content: [
-        'Razorpay: Secure payment processing, UPI settlement, and subscription recurring billing.',
-        'Firebase / Google Identity: User authentication, JWT issuance, and secure token refresh.',
-        'MongoDB Atlas: Cloud database hosting with SOC 2 compliance and encrypted persistence.',
-        'Redis: In-memory transient caching, socket channel distribution, and rate-limiting.'
+        'Payment Gateway Partner: Secure payment processing, UPI settlement, and subscription recurring billing.',
+        'Cloud Identity Provider: User authentication, token issuance, and secure session refresh.',
+        'Managed Cloud Database: Cloud database hosting with SOC 2 compliance and encrypted persistence.',
+        'In-Memory Cache Infrastructure: Transient caching, socket channel distribution, and rate-limiting.'
       ]
     },
     {
@@ -177,7 +177,7 @@ const PrivacyPolicy = () => {
             </div>
             <div>
               <p className="text-xs font-semibold text-white">PCI-DSS Payments</p>
-              <p className="text-[11px] text-neutral-400 mt-0.5">All transactions processed securely via Razorpay.</p>
+              <p className="text-[11px] text-neutral-400 mt-0.5">All transactions processed via PCI-DSS encrypted checkout.</p>
             </div>
           </div>
         </div>

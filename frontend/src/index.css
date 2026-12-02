@@ -210,8 +210,37 @@ html:not(.dark) body {
   color: #201d1a;
 }
 
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes hero-shadow-breathe {
+  0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.65; }
+  50% { transform: scaleX(0.92) scaleY(0.94); opacity: 0.42; }
+}
+
+@keyframes metallic-sweep {
+  0% { transform: translateX(-160%) skewX(-22deg); opacity: 0; }
+  12% { opacity: 1; }
+  42% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+  100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+}
+
+.anim-hero-float {
+  animation: hero-float 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-hero-shadow {
+  animation: hero-shadow-breathe 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-metallic-sweep {
+  animation: metallic-sweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .anim-pulse-dot, .anim-blink, .anim-node-pulse, .packet-rail::after, .anim-scanline, .anim-scanline-card, .logo-dot-anim, .mesh-wire-path, .anim-terminal-scan {
+  .anim-pulse-dot, .anim-blink, .anim-node-pulse, .packet-rail::after, .anim-scanline, .anim-scanline-card, .logo-dot-anim, .mesh-wire-path, .anim-terminal-scan, .anim-hero-float, .anim-hero-shadow, .anim-metallic-sweep {
     animation: none !important;
   }
 }

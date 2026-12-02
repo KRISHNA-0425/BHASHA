@@ -63,7 +63,7 @@ const PricingModal = ({ isOpen, onClose, user, onSubscriptionUpdated }) => {
       // 1. Load Razorpay SDK
       const isSdkLoaded = await loadRazorpayScript()
       if (!isSdkLoaded) {
-        toast.error('Unable to connect to Razorpay checkout. Please check internet connection.')
+        toast.error('Unable to connect to secure checkout. Please check internet connection.')
         return
       }
 
@@ -140,7 +140,7 @@ const PricingModal = ({ isOpen, onClose, user, onSubscriptionUpdated }) => {
     id: 'FREE',
     name: 'Starter',
     priceInRupees: 0,
-    features: ['Monaco Code Editor', 'Terminal PTY Session', '5 Projects Workspace', 'Community Support']
+    features: ['Cloud Code Editor', 'Interactive Terminal Session', '5 Projects Workspace', 'Community Support']
   }
 
   const proMonthly = plans.find((p) => p.id === 'PRO_MONTHLY') || {
@@ -150,9 +150,9 @@ const PricingModal = ({ isOpen, onClose, user, onSubscriptionUpdated }) => {
     features: [
       'Everything in Starter',
       'Unlimited Projects & Cloud Storage',
-      'Autonomous LangGraph AI Pair Programmer',
+      'Autonomous AI Pair Programmer',
       'Multi-Language Code Runner (C++, C, Python, Java)',
-      'Dual-Engine React & HTML Live Preview',
+      'Dual-Engine Live Application Preview',
       'High-Speed Microservice Priority'
     ]
   }
@@ -333,7 +333,7 @@ const PricingModal = ({ isOpen, onClose, user, onSubscriptionUpdated }) => {
                 {processingPlanId === selectedProPlan.id ? (
                   <>
                     <div className="w-4 h-4 border-2 border-slate-950/30 border-t-slate-950 rounded-full animate-spin" />
-                    <span>Opening Razorpay Secure Checkout...</span>
+                    <span>Opening Secure Checkout...</span>
                   </>
                 ) : (
                   <>
@@ -376,7 +376,7 @@ const PricingModal = ({ isOpen, onClose, user, onSubscriptionUpdated }) => {
           {/* Trust Footnote */}
           <div className="mt-6 text-center text-[11px] text-slate-500 flex items-center justify-center gap-2">
             <VscShield className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Bank-grade 256-bit encryption via Razorpay. UPI, NetBanking, Cards & Wallets accepted.</span>
+            <span>Bank-grade 256-bit encrypted checkout. UPI, NetBanking, Cards & Wallets accepted.</span>
           </div>
         </motion.div>
       </div>

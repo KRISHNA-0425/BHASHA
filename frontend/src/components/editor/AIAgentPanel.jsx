@@ -119,7 +119,7 @@ const AIAgentPanel = ({
         {
           id: `a-${Date.now() + 1}`,
           sender: 'assistant',
-          text: '🔒 **Pro Pass Required:** The Autonomous LangGraph AI Copilot is exclusive to Pro Developer Pass or Token Pack holders. Please upgrade to Pro to unlock real-time code scaffolding and multi-file autonomous edits.',
+          text: '🔒 **Pro Pass Required:** The Autonomous AI Copilot is exclusive to Pro Developer Pass or Token Pack holders. Please upgrade to Pro to unlock live code scaffolding and multi-file autonomous edits.',
           steps: [],
           isError: true,
           time: nowLabel
@@ -314,7 +314,7 @@ const AIAgentPanel = ({
 
   const quickPrompts = [
     'Create a modern digital clock',
-    'Build a clean todo app in React',
+    'Build a clean interactive todo web app',
     activeFile ? `Explain and improve ${activeFile.name}` : 'Create a sleek landing page'
   ]
 
