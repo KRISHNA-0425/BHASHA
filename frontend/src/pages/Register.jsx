@@ -412,7 +412,7 @@ const Register = () => {
             <span className="text-[#00f5c4]">READY</span>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center sm:justify-end">
-            <span>LANGGRAPH AGENT: <span className="text-[#00f5c4]">READY</span></span>
+            <span>AI AGENT ENGINE: <span className="text-[#00f5c4]">READY</span></span>
             <span className="text-slate-600">|</span>
             <span>VIRTUAL FILESYSTEM: <span className={isDark ? 'text-slate-300' : 'text-[#3d3830]'}>STANDBY</span></span>
           </div>
@@ -473,7 +473,7 @@ const Register = () => {
               <ul className={`space-y-2 text-xs font-mono ${isDark ? 'text-slate-400' : 'text-[#5e584f]'}`}>
                 <li><Link to="/#platform" className="hover:text-[#00f5c4] transition-colors">Global Edge Ingress</Link></li>
                 <li><Link to="/#platform" className="hover:text-[#00f5c4] transition-colors">Virtual Filesystem</Link></li>
-                <li><Link to="/#platform" className="hover:text-[#00f5c4] transition-colors">LangGraph AI Engine</Link></li>
+                <li><Link to="/#architecture" className="hover:text-[#00f5c4] transition-colors">Autonomous AI Engine</Link></li>
                 <li><Link to="/#platform" className="hover:text-[#00f5c4] transition-colors">Sandboxed Containers</Link></li>
                 <li><Link to="/#platform" className="hover:text-[#00f5c4] transition-colors">Security Hardening</Link></li>
               </ul>
