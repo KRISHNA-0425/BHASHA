@@ -1,4 +1,5 @@
 import rateLimit from 'express-rate-limit';
+import { hasValidInternalSecret } from '../utils/internalAuth.js';
 
 // Global API rate limiter for Gateway
 export const apiLimiter = rateLimit({
@@ -7,7 +8,7 @@ export const apiLimiter = rateLimit({
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     statusCode: 429,
-    skip: (req) => req.method === 'OPTIONS', // Never rate limit preflight requests
+    skip: (req) => req.method === 'OPTIONS' || hasValidInternalSecret(req), // Never rate limit preflights or authenticated internal service syncs
     message: {
         success: false,
         message: 'Too many requests from this IP. Please try again later.'
