@@ -1,7 +1,15 @@
 import redis from "../../shared/redis/redis.js";
+import { hasValidInternalSecret } from "../utils/internalAuth.js";
 
 export const isAuth = async (req, res, next) => {
     try {
+        const internalUserId = req.headers['x-user-id'];
+        if (hasValidInternalSecret(req) && internalUserId) {
+            delete req.headers['x-internal-secret'];
+            req.user = { _id: String(internalUserId), userId: String(internalUserId) };
+            return next();
+        }
+
         const sessionId = req.cookies?.session;
 
         if (!sessionId) {

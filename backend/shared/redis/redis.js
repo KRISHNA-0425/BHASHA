@@ -11,4 +11,8 @@ redis.on("connect", () => {
     console.log('redis connected');
 })
 
+redis.on("error", (err) => {
+    console.error('redis error:', err?.message || err?.code || String(err));
+})
+
 export default redis

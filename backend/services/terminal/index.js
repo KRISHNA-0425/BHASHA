@@ -35,8 +35,16 @@ app.get('/', (_, res) => {
 // Creating HTTP server
 const server = http.createServer(app)
 
-const fileService = process.env.FILE_SERVICE_URL || process.env.FILE_SERVICE || 'http://localhost:8003'
-const projectService = process.env.PROJECT_SERVICE_URL || 'http://localhost:8002'
+const fileService = (process.env.FILE_SERVICE_URL || process.env.FILE_SERVICE || 'http://localhost:8003').replace(/\/+$/, '')
+const projectService = (process.env.PROJECT_SERVICE_URL || 'http://localhost:8002').replace(/\/+$/, '')
+
+const getServiceHeaders = (userId) => {
+    const headers = { 'x-user-id': String(userId) }
+    if (process.env.INTERNAL_API_SECRET) {
+        headers['x-internal-secret'] = process.env.INTERNAL_API_SECRET
+    }
+    return headers
+}
 const WORKSPACE_ROOT = path.join(os.tmpdir(), 'BHASHA-AI')
 const SHELL = process.platform === 'win32' ? 'powershell.exe' : 'bash'
 
@@ -237,7 +245,7 @@ const verifyProjectOwnership = async (projectId, userId) => {
     // 1. First attempt verification against Project service
     try {
         const projRes = await axios.get(`${projectService}/api/project/project/${cleanProjectId}`, {
-            headers: { 'x-user-id': cleanUserId },
+            headers: getServiceHeaders(cleanUserId),
             timeout: 5000
         })
         if (projRes.status === 200 && projRes.data) {
@@ -248,7 +256,7 @@ const verifyProjectOwnership = async (projectId, userId) => {
             // Attempt management service fallback
             try {
                 const mgmtRes = await axios.get(`${fileService}/api/management/tree/${cleanProjectId}`, {
-                    headers: { 'x-user-id': cleanUserId },
+                    headers: getServiceHeaders(cleanUserId),
                     timeout: 5000
                 })
                 if (mgmtRes.status === 200 && Array.isArray(mgmtRes.data) && mgmtRes.data.length > 0) {
@@ -262,7 +270,7 @@ const verifyProjectOwnership = async (projectId, userId) => {
         // Project service might be temporarily unavailable or unrouted, attempt Management service verification
         try {
             const mgmtRes = await axios.get(`${fileService}/api/management/tree/${cleanProjectId}`, {
-                headers: { 'x-user-id': cleanUserId },
+                headers: getServiceHeaders(cleanUserId),
                 timeout: 5000
             })
             if (mgmtRes.status === 200) {
@@ -359,9 +367,7 @@ const getTree = async (projectId, userId) => {
     try {
         const url = `${fileService}/api/management/tree/${projectId}`
         const response = await axios.get(url, {
-            headers: {
-                'x-user-id': String(userId)
-            }
+            headers: getServiceHeaders(userId)
         })
         const data = response.data
         if (Array.isArray(data)) return data
@@ -378,9 +384,7 @@ const getAllFiles = async (projectId, userId) => {
     try {
         const url = `${fileService}/api/management/all-files/${projectId}`
         const response = await axios.get(url, {
-            headers: {
-                'x-user-id': String(userId)
-            }
+            headers: getServiceHeaders(userId)
         })
         return Array.isArray(response.data) ? response.data : []
     } catch (error) {
@@ -552,7 +556,7 @@ const syncDiskToDb = async (projectId, userId) => {
                         const res = await axios.post(
                             `${fileService}/api/management/createFolder`,
                             { name: entry.name, parentId, projectId },
-                            { headers: { 'x-user-id': String(userId) } }
+                            { headers: getServiceHeaders(userId) }
                         )
                         folderNode = res.data
                         activeMap.set(relPath, folderNode)
@@ -588,7 +592,7 @@ const syncDiskToDb = async (projectId, userId) => {
                                 content,
                                 language
                             },
-                            { headers: { 'x-user-id': String(userId) } }
+                            { headers: getServiceHeaders(userId) }
                         )
                         activeMap.set(relPath, res.data)
                         added.push(relPath)
@@ -597,7 +601,7 @@ const syncDiskToDb = async (projectId, userId) => {
                             await axios.put(
                                 `${fileService}/api/management/updateFile/${fileNode._id}`,
                                 { content },
-                                { headers: { 'x-user-id': String(userId) } }
+                                { headers: getServiceHeaders(userId) }
                             )
                             fileNode.content = content
                             updated.push(relPath)

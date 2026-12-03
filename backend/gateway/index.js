@@ -13,7 +13,11 @@ dotenv.config();
 
 // Constant variables
 const port = process.env.PORT || 3000;
-const frontendURL = process.env.FRONTEND_URL || 'http://localhost:5173';
+const rawFrontendURL = process.env.FRONTEND_URL || 'http://localhost:5173';
+const allowedOrigins = rawFrontendURL
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
 const authService = process.env.AUTH_SERVICE || 'http://localhost:8001';
 const projectService = process.env.PROJECT_SERVICE || 'http://localhost:8002';
 const managementService = process.env.MANAGEMENT_SERVICE || 'http://localhost:8003';
@@ -27,7 +31,14 @@ app.set('trust proxy', 1);
 
 // 1. CORS MUST execute first so all responses (including 429 rate limit responses & preflights) have CORS headers
 app.use(cors({
-    origin: frontendURL,
+    origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const normalized = origin.replace(/\/+$/, '');
+        if (allowedOrigins.includes(normalized)) {
+            return callback(null, true);
+        }
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
     credentials: true,
 }));
 

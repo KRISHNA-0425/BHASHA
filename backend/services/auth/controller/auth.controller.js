@@ -9,6 +9,17 @@ import redis from "../../../shared/redis/redis.js";
 
 const SESSION_TTL = 7 * 24 * 60 * 60;
 
+const getSessionCookieOptions = (includeMaxAge = true) => {
+  const isProd = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
+    path: "/",
+    ...(includeMaxAge ? { maxAge: SESSION_TTL * 1000 } : {}),
+  };
+};
+
 // Google authentication
 export const googleLogin = async (req, res) => {
   try {
@@ -68,13 +79,7 @@ export const googleLogin = async (req, res) => {
     );
 
     // Store session ID in an HTTP-only cookie
-    res.cookie("session", session, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: SESSION_TTL * 1000,
-      path: "/",
-    });
+    res.cookie("session", session, getSessionCookieOptions(true));
 
     return res.status(200).json({
       message: "Google login successful",
@@ -171,13 +176,7 @@ export const register = async (req, res) => {
       SESSION_TTL
     );
 
-    res.cookie("session", session, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: SESSION_TTL * 1000,
-      path: "/",
-    });
+    res.cookie("session", session, getSessionCookieOptions(true));
 
     return res.status(201).json({
       message: "Registration successful",
@@ -262,13 +261,7 @@ export const login = async (req, res) => {
       SESSION_TTL
     );
 
-    res.cookie("session", session, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: SESSION_TTL * 1000,
-      path: "/",
-    });
+    res.cookie("session", session, getSessionCookieOptions(true));
 
     return res.status(200).json({
       message: "Login successful",
@@ -302,12 +295,7 @@ export const logout = async (req, res) => {
     }
 
     // Clear the browser cookie
-    res.clearCookie("session", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-    });
+    res.clearCookie("session", getSessionCookieOptions(false));
 
     return res.status(200).json({
       success: true,

@@ -5,6 +5,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:core": "npm install --omit=dev && npm --prefix gateway install --omit=dev && npm --prefix services/auth install --omit=dev && npm --prefix services/project install --omit=dev && npm --prefix services/management install --omit=dev && npm --prefix services/AI install --omit=dev && npm --prefix services/payment install --omit=dev",
+    "start:core": "node start-core.js",
+    "build:terminal": "npm --prefix services/terminal install --omit=dev",
+    "start:terminal": "npm --prefix services/terminal start",
     "gateway": "npm --prefix gateway start",
     "gateway:dev": "npm --prefix gateway run dev",
     "auth": "npm --prefix services/auth start",
